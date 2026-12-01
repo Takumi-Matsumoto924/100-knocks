@@ -1,0 +1,10 @@
+names = set()
+
+with open("popular-names.txt", "r") as f:
+    for line in f:
+        columns = line.rstrip("\n").split("\t")
+        names.add(columns[0])
+
+print(len(names))
+
+!cut -f 1 popular-names.txt | sort | uniq | wc -l

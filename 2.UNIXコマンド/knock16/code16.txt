@@ -1,0 +1,11 @@
+import random
+
+with open("popular-names.txt", "r") as f:
+    lines = f.readlines()
+
+random.shuffle(lines)
+
+with open("popular-names_random.txt", "w") as f:
+    f.writelines(lines)
+
+!shuf popular-names.txt > popular-names_shuf.txt

@@ -1,0 +1,15 @@
+from collections import Counter
+
+names = []
+
+with open("popular-names.txt", "r") as f:
+    for line in f:
+        columns = line.rstrip("\n").split("\t")
+        names.append(columns[0])
+
+counter = Counter(names)
+
+for name, count in counter.most_common():
+    print(count, name)
+
+!cut -f 1 popular-names.txt | sort | uniq -c | sort -k1,1nr
