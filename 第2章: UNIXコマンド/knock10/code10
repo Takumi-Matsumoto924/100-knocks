@@ -5,3 +5,5 @@ with open("popular-names.txt", "r") as f:
         count += 1
 
 print(count)
+
+!wc -l popular-names.txt
