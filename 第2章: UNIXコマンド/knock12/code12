@@ -1,1 +1,11 @@
+from collections import deque
 
+N = 10
+
+with open("popular-names.txt", "r") as f:
+    lines = deque(f, N)
+
+for line in lines:
+    print(line, end="")
+
+!tail -n 10 popular-names.txt
