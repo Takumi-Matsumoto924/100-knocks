@@ -1,0 +1,22 @@
+for key, value in basic_info.items():
+    # 問題26：強調マークアップの除去
+    value = re.sub(r"'{2,5}", "", value)
+
+    # 問題27：内部リンクの除去
+    value = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r"\1", value)
+
+    # 問題28：langテンプレートの変換
+    value = re.sub(r"\{\{lang\|.*?\|(.*?)\}\}", r"\1", value)
+
+    # 外部リンクの除去（表示文字は残す）
+    value = re.sub(r"\[https?://[^\s\]]+\s+(.*?)\]", r"\1", value)
+
+    # HTMLタグの除去
+    value = re.sub(r"<.*?>", "", value)
+
+    # 残ったテンプレートの除去
+    value = re.sub(r"\{\{.*?\}\}", "", value)
+
+    basic_info[key] = value
+
+print(basic_info)

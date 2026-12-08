@@ -1,0 +1,10 @@
+import re
+
+for line in text.split("\n"):
+    match = re.match(r"(=+)\s*(.*?)\s*\1", line)
+
+    if match:
+        level = len(match.group(1)) - 1
+        section_name = match.group(2)
+
+        print(section_name, level)

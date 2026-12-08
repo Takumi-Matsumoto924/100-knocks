@@ -1,0 +1,7 @@
+import re
+
+for line in text.split("\n"):
+    match = re.search(r"\[\[Category:([^|\]]+)", line)
+
+    if match:
+        print(match.group(1))

@@ -1,0 +1,5 @@
+import re
+
+for line in text.split("\n"):
+    if re.search(r"\[\[Category:", line):
+        print(line)

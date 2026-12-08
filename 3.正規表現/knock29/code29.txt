@@ -1,0 +1,34 @@
+!pip install requests
+
+import requests
+
+# 基礎情報から国旗画像のファイル名を取得
+file_name = basic_info["国旗画像"]
+
+url = "https://commons.wikimedia.org/w/api.php"
+
+params = {
+    "action": "query",
+    "format": "json",
+    "prop": "imageinfo",
+    "iiprop": "url",
+    "titles": "File:" + file_name
+}
+
+# User-Agentを指定
+headers = {
+    "User-Agent": "Python NLP100 Exercise/1.0 (student exercise)"
+}
+
+response = requests.get(url, params=params, headers=headers)
+
+# JSONデータに変換
+data = response.json()
+
+# 画像URLを取得
+pages = data["query"]["pages"]
+
+for page in pages.values():
+    image_url = page["imageinfo"][0]["url"]
+
+print(image_url)

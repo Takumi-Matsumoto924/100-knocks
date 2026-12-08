@@ -1,0 +1,4 @@
+import re
+
+for match in re.finditer(r"\[\[ファイル:([^|\]]+)", text):
+    print(match.group(1))

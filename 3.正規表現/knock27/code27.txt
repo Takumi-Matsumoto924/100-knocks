@@ -1,0 +1,4 @@
+for key, value in basic_info.items():
+    basic_info[key] = re.sub(r"'{2,5}", "", value)
+
+print(basic_info)

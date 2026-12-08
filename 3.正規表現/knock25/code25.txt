@@ -1,0 +1,17 @@
+import re
+
+# 基礎情報テンプレートを抽出
+match = re.search(r"\{\{基礎情報 国(.*?)\n\}\}", text, re.DOTALL)
+
+# フィールド名と値を辞書に格納
+basic_info = {}
+
+for line in match.group(1).split("\n"):
+    field = re.match(r"\|(.+?)\s*=\s*(.*)", line)
+
+    if field:
+        key = field.group(1)
+        value = field.group(2)
+        basic_info[key] = value
+
+print(basic_info)
