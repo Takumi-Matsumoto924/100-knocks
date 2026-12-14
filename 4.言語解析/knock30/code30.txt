@@ -1,0 +1,9 @@
+!pip install janome
+
+from janome.tokenizer import Tokenizer
+
+tokenizer = Tokenizer()
+
+for token in tokenizer.tokenize(text):
+    if token.part_of_speech.split(',')[0] == '動詞':
+        print(token.surface)

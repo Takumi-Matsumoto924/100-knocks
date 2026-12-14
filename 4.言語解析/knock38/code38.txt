@@ -1,0 +1,55 @@
+import gzip
+import json
+import math
+from collections import Counter
+from janome.tokenizer import Tokenizer
+
+tokenizer = Tokenizer()
+
+# 日本の記事の名詞の出現回数
+target_nouns = Counter()
+
+# 各名詞が出現した記事数
+document_frequency = Counter()
+
+# コーパス全体の記事数
+N = 0
+
+with gzip.open("jawiki-country.json.gz", "rt", encoding="utf-8") as f:
+    for line in f:
+        article = json.loads(line)
+        N += 1
+
+        clean_text = remove_markup(article["text"])
+
+        # 名詞を抽出
+        nouns = [
+            token.surface
+            for token in tokenizer.tokenize(clean_text)
+            if token.part_of_speech.split(',')[0] == '名詞'
+        ]
+
+        # 各記事で名詞が出現したかを集計（同じ記事内の重複は1回）
+        document_frequency.update(set(nouns))
+
+        # 「日本」の記事だけ出現回数を保存
+        if article["title"] == "日本":
+            target_nouns.update(nouns)
+
+# 日本の記事におけるTF・IDFを計算
+total_nouns = sum(target_nouns.values())
+
+tf_idf = []
+
+for word, count in target_nouns.items():
+    tf = count / total_nouns
+    idf = math.log(N / document_frequency[word])
+    score = tf * idf
+
+    tf_idf.append((word, tf, idf, score))
+
+# TF・IDFの高い順に20語を表示
+tf_idf.sort(key=lambda x: x[3], reverse=True)
+
+for word, tf, idf, score in tf_idf[:20]:
+    print(f"{word}\t{tf:.6f}\t{idf:.6f}\t{score:.6f}")

@@ -1,0 +1,11 @@
+from janome.tokenizer import Tokenizer
+
+tokenizer = Tokenizer()
+tokens = list(tokenizer.tokenize(text))
+
+for i in range(len(tokens) - 2):
+    if (tokens[i].part_of_speech.split(',')[0] == '名詞'
+        and tokens[i + 1].surface == 'の'
+        and tokens[i + 2].part_of_speech.split(',')[0] == '名詞'):
+
+        print(tokens[i].surface + tokens[i + 1].surface + tokens[i + 2].surface)

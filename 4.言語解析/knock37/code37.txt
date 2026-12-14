@@ -1,0 +1,22 @@
+import gzip
+import json
+from collections import Counter
+from janome.tokenizer import Tokenizer
+
+tokenizer = Tokenizer()
+word_freq = Counter()
+
+with gzip.open("jawiki-country.json.gz", "rt", encoding="utf-8") as f:
+    for line in f:
+        article = json.loads(line)
+
+        clean_text = remove_markup(article["text"])
+
+        for token in tokenizer.tokenize(clean_text):
+            # 名詞だけを集計
+            if token.part_of_speech.split(',')[0] == '名詞':
+                word_freq[token.surface] += 1
+
+# 出現頻度の高い20語を表示
+for word, count in word_freq.most_common(20):
+    print(word, count, sep="\t")

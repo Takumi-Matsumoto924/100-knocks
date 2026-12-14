@@ -1,0 +1,42 @@
+import re
+
+def remove_markup(value):
+    # 強調マークアップの除去
+    value = re.sub(r"'{2,5}", "", value)
+
+    # 内部リンクの除去
+    value = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r"\1", value)
+
+    # langテンプレートの除去
+    value = re.sub(r"\{\{lang\|.*?\|(.*?)\}\}", r"\1", value)
+
+    # 外部リンクの除去（表示文字列は残す）
+    value = re.sub(r"\[https?://[^\s\]]+\s+(.*?)\]", r"\1", value)
+
+    # HTMLタグの除去
+    value = re.sub(r"<.*?>", "", value)
+
+    return value
+
+    import gzip
+import json
+from collections import Counter
+from janome.tokenizer import Tokenizer
+
+tokenizer = Tokenizer()
+word_freq = Counter()
+
+with gzip.open("jawiki-country.json.gz", "rt", encoding="utf-8") as f:
+    for line in f:
+        article = json.loads(line)
+
+        # 第3章で作成した関数でマークアップを除去
+        clean_text = remove_markup(article["text"])
+
+        # 形態素解析して単語の出現回数を数える
+        for token in tokenizer.tokenize(clean_text):
+            word_freq[token.surface] += 1
+
+# 出現頻度の高い20語を表示
+for word, count in word_freq.most_common(20):
+    print(word, count, sep="\t")

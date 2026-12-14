@@ -1,0 +1,12 @@
+!pip install -U ginza ja_ginza
+
+import spacy
+import ginza
+
+nlp = spacy.load("ja_ginza")
+doc = nlp(text)
+
+for sentence in doc.sents:
+    for token in ginza.bunsetu_head_tokens(sentence):
+        for relation, sub_phrase in ginza.sub_phrases(token):
+            print(str(sub_phrase) + "\t" + str(token))

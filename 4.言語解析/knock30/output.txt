@@ -1,0 +1,15 @@
+Collecting janome
+  Downloading janome-0.5.3-py3-none-any.whl.metadata (2.8 kB)
+Downloading janome-0.5.3-py3-none-any.whl (19.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.7/19.7 MB 14.6 MB/s  0:00:01
+Installing collected packages: janome
+Successfully installed janome-0.5.3
+し
+除か
+なら
+し
+わから
+吹き
+遊ん
+暮し
+来
